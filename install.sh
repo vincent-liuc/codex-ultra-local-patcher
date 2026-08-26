@@ -4,7 +4,8 @@ repo_dir="${0:A:h}"
 user_home="${HOME}"
 mkdir -p "$user_home/.codex/bin" "$user_home/.codex/auto-ultra-patch" "$user_home/Library/LaunchAgents"
 cp "$repo_dir/patch.sh" "$user_home/.codex/bin/codex-auto-ultra-patch"
-chmod 755 "$user_home/.codex/bin/codex-auto-ultra-patch"
+cp "$repo_dir/terminal-patch.command" "$user_home/.codex/bin/codex-auto-ultra-patch.command"
+chmod 755 "$user_home/.codex/bin/codex-auto-ultra-patch" "$user_home/.codex/bin/codex-auto-ultra-patch.command"
 cat > "$user_home/Library/LaunchAgents/com.v.codex-auto-ultra-patch.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
