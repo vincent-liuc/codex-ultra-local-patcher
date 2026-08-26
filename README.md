@@ -25,7 +25,9 @@ cd codex-ultra-local-patcher
 ./install.sh
 ```
 
-The installer creates a per-version backup under `~/.codex/auto-ultra-patch/` and installs a user LaunchAgent that checks once per minute. Restart Codex after an update so the running process loads the patched resources.
+The installer creates a per-version backup under `~/.codex/auto-ultra-patch/` and installs a user LaunchAgent that checks once per minute. macOS may block a background LaunchAgent from modifying an app bundle under `/Applications`, so the watcher opens a small `.command` wrapper through LaunchServices and lets Terminal perform the actual write. On first use, enable Terminal in System Settings > Privacy & Security > Full Disk Access. The watcher may open a Terminal tab when a new app version is detected. Restart Codex after an update so the running process loads the patched resources.
+
+The LaunchAgent remains fail-closed: it only delegates when all expected old patterns match, records a per-version request marker, and leaves the app unchanged when the layout is unknown or the interactive write fails. Check `~/.codex/auto-ultra-patch/patch.log` for `delegated`, `patched`, or `abort` entries.
 
 To apply once without installing the watcher:
 
